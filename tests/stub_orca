@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Minimal stand-in for the ORCA binary.
 #
 # It does not compute anything. It writes an .out file containing the two lines
@@ -31,7 +31,7 @@ cat > "$out" <<'ORCA_OUT'
  STUB OUTPUT - no real computation was performed by this binary
 -----------------------------
 
-TOTAL RUN TIME: 0 days 0 hours 0 minutes 0 seconds 234 msec
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 0 seconds 500 msec
 
 Maximum memory used throughout the entire run: 22.50 MB
 

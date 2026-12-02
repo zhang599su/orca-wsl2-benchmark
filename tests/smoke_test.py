@@ -83,7 +83,10 @@ def main() -> int:
             if wall <= 0:
                 fail(f"wall_seconds not positive: {wall}")
             orca = float(row["orca_run_seconds"])
-            if abs(orca - 0.234) > 1e-6:
+            # The writer rounds to 2 decimals, so the stub reports 500 msec
+            # rather than an awkward value: 0.5 is exact in binary floating
+            # point and survives rounding unchanged.
+            if abs(orca - 0.5) > 1e-9:
                 fail(f"TOTAL RUN TIME not parsed correctly: {orca}")
             if abs(float(row["peak_memory_mb"]) - 22.5) > 1e-6:
                 fail(f"peak memory not parsed correctly: {row['peak_memory_mb']}")
