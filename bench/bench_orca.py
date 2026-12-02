@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Benchmark ORCA across MPI rank counts and working-directory locations.
 
 Answers two questions with numbers instead of folklore:
@@ -108,7 +108,7 @@ def run_job(orca_bin, base_inp, mid, ranks, location, maxcore, timeout, run_inde
     rc = 0
     try:
         proc = subprocess.run(
-            cmd, cwd=root,
+            cmd, cwd=root, check=False,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             timeout=timeout,
         )

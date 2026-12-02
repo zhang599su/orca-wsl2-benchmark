@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -28,10 +28,6 @@ jobs:
       - name: Byte-compile the benchmark
         run: python -m py_compile bench/bench_orca.py tests/smoke_test.py tests/check_committed_csv.py
 
-      - name: Lint (ruff)
-        run: |
-          python -m pip install --quiet ruff
-          ruff check bench/ tests/
 
       - name: CLI dry run
         run: python bench/bench_orca.py --input inputs/M010.inp --dry-run
@@ -43,6 +39,12 @@ jobs:
 
       - name: Validate the committed benchmark CSV
         run: python tests/check_committed_csv.py
+
+      # Lint runs last on purpose: a style nit must not hide functional results.
+      - name: Lint (ruff)
+        run: |
+          python -m pip install --quiet ruff
+          ruff check bench/ tests/
 
   powershell-syntax:
     name: powershell syntax

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """End-to-end smoke test: run the benchmark against a stub ORCA binary.
 
 No real ORCA installation is required. ``tests/stub_orca`` writes an output
@@ -56,7 +56,7 @@ def main() -> int:
             "--timeout", "120",
         ]
         print("$ " + " ".join(cmd))
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=ROOT, check=False, capture_output=True, text=True)
         sys.stdout.write(proc.stdout)
         if proc.returncode != 0:
             sys.stderr.write(proc.stderr)
