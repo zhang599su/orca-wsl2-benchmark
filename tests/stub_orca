@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Minimal stand-in for the ORCA binary.
+#
+# It does not compute anything. It writes an .out file containing the two lines
+# the benchmark actually parses (TOTAL RUN TIME and peak memory) plus the
+# "terminated normally" marker, so the whole pipeline - input rewriting,
+# subprocess launch, output parsing, CSV writing - can be tested on a machine
+# without an ORCA licence.
+#
+# Usage: stub_orca <input.inp>     (writes <input>.out in the current directory)
+set -euo pipefail
+
+if [ "$#" -lt 1 ]; then
+    echo "usage: stub_orca <input.inp>" >&2
+    exit 2
+fi
+
+inp="$1"
+out="${inp%.inp}.out"
+
+# A little work so wall_seconds is non-zero and distinguishable from parsing noise.
+sleep 0.2
+
+cat > "$out" <<'ORCA_OUT'
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+-----------------------------
+ STUB OUTPUT - no real computation was performed by this binary
+-----------------------------
+
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 0 seconds 234 msec
+
+Maximum memory used throughout the entire run: 22.50 MB
+
+                             ****ORCA TERMINATED NORMALLY****
+ORCA_OUT
+
+exit 0

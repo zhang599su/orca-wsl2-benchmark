@@ -1,4 +1,6 @@
-﻿# orca-wsl2-benchmark
+# orca-wsl2-benchmark
+
+[![CI](https://github.com/zhang599su/orca-wsl2-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/zhang599su/orca-wsl2-benchmark/actions/workflows/ci.yml)
 
 **How much does WSL2's `/mnt/c` (9p filesystem) cost you when running ORCA — and how does that cost scale with MPI ranks?**
 
@@ -122,6 +124,14 @@ Outputs `results/benchmark.csv` and prints the summary table with filesystem del
 
 To produce the "tree" arm, run the script with the project checked out on a Windows-mounted path (i.e. `/mnt/c/...`). To produce the "scratch" arm, run it with a local ext4 working directory (`--scratch-dir`, defaults to a `mktemp` dir under `/tmp`).
 
+No ORCA licence? The pipeline itself is still testable:
+
+```bash
+chmod +x tests/stub_orca
+python tests/smoke_test.py          # launches the stub, asserts parsing + CSV
+python tests/check_committed_csv.py # validates the published numbers
+```
+
 Windows-native arm (optional, untested here):
 
 ```powershell
@@ -135,10 +145,14 @@ Shut WSL down (`wsl --shutdown`) before the Windows arm so it is not competing f
 ## Repo layout
 
 ```
-bench/bench_orca.py            # WSL2 arm: ranks × filesystem
-bench/bench_orca_windows.ps1   # Windows arm: ranks only
-inputs/M010.inp         # the exact input used
-results/benchmark.csv          # raw measurements
+bench/bench_orca.py              # WSL2 arm: ranks × filesystem
+bench/bench_orca_windows.ps1     # Windows arm: ranks only
+inputs/M010.inp                  # the exact input used (M010 = benzene)
+results/benchmark.csv            # raw measurements
+tests/stub_orca                  # fake ORCA, for CI without a licence
+tests/smoke_test.py              # end-to-end test against the stub
+tests/check_committed_csv.py     # guards the published numbers
+.github/workflows/ci.yml         # runs the three above on every push
 ```
 
 ---
