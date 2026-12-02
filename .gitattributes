@@ -1,0 +1,10 @@
+# Normalise line endings so the repo is usable on Linux/WSL2 and Windows alike
+* text=auto eol=lf
+
+# PowerShell scripts stay CRLF for Windows
+*.ps1 text eol=crlf
+
+# Binary-ish artefacts that may appear locally
+*.gbw binary
+*.densities binary
+*.opt binary

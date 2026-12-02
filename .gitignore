@@ -1,0 +1,28 @@
+# ORCA working directories (regenerated on every run)
+runs/
+*.gbw
+*.densities
+*.densitiesinfo
+*.tmp
+*.tmp.*
+*.opt
+*.engrad
+*.property.txt
+*.bibtex
+*.cpcm
+*.cpcm_corr
+*.smd
+*_trj.xyz
+
+# Python
+__pycache__/
+*.pyc
+
+# generated results (keep the committed benchmark.csv, ignore new local runs)
+results/*.local.csv
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
